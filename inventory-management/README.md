@@ -101,8 +101,29 @@ Reconciliation records are stored in memory and are lost when the application re
 
 ## Tests
 
+Run the unit and integration tests from `inventory-management`:
+
 ```bash
-python -m pytest
+python -m pytest --ignore=tests/e2e
+```
+
+To run the browser tests, install Playwright and Chromium in your virtual environment:
+
+```bash
+python -m pip install -r requirements-e2e.txt
+python -m playwright install chromium
+```
+
+Start Flask in one terminal and leave it running:
+
+```bash
+python -m flask --app run run --port 5000
+```
+
+From a second terminal in `inventory-management`, run the browser tests:
+
+```bash
+python -m pytest tests/e2e -v --headed
 ```
 
 ## Low-stock notification (Assignment 3)

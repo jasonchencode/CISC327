@@ -28,6 +28,6 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install -r requirements.txt
 
-      - name: Run tests and check coverage
+      - name: Run unit and integration tests and check coverage
         run: |
-          python -m pytest -v --cov=app --cov-report=term-missing --cov-fail-under=90
+          python -m pytest -v --ignore=tests/e2e --cov=app --cov-report=term-missing --cov-fail-under=90
