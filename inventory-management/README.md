@@ -126,6 +126,34 @@ From a second terminal in `inventory-management`, run the browser tests:
 python -m pytest tests/e2e -v --headed
 ```
 
+## Docker
+
+Install and start Docker Desktop (Windows or macOS) or Docker Engine (Linux).
+Stop any local Flask process using port `5000` before starting the container.
+From `inventory-management`, build the image and run it:
+
+```bash
+docker build -t cisc327-a4 .
+docker run --rm --name cisc327-a4 -p 5000:5000 cisc327-a4
+```
+
+Docker publishes port `5000` so the app is available at `http://127.0.0.1:5000/`.
+With the container running, open that address in a browser or run the same
+Playwright suite from your host virtual environment:
+
+```bash
+python -m pytest tests/e2e -v --headed
+```
+
+To stop the container, press `Ctrl+C` in the Docker terminal or run the
+following from another terminal:
+
+```bash
+docker stop cisc327-a4
+```
+
+The application stores data in memory. Stopping the container clears its data.
+
 ## Low-stock notification (Assignment 3)
 
 `POST /transactions` sends a simulated notification for each `OUT` movement
